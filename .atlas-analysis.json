@@ -1,0 +1,117 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Web Quality Skills",
+  "projectDescription": "Agent Skills for optimizing web quality based on Lighthouse and Core Web Vitals",
+  "theme": "aspen",
+  "primaryColor": "#0CCE6B",
+  "lightColor": "#4ADE80",
+  "darkColor": "#059669",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/how-skills-work",
+              "concepts/skill-activation",
+              "concepts/thresholds"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/framework-integration",
+              "guides/workflow",
+              "guides/creating-skills"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Skills Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "skills/overview"
+            ]
+          },
+          {
+            "group": "Audit Skills",
+            "pages": [
+              "skills/web-quality-audit"
+            ]
+          },
+          {
+            "group": "Performance",
+            "pages": [
+              "skills/performance",
+              "skills/core-web-vitals"
+            ]
+          },
+          {
+            "group": "Quality & Standards",
+            "pages": [
+              "skills/accessibility",
+              "skills/seo",
+              "skills/best-practices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Metrics",
+            "pages": [
+              "reference/core-web-vitals-metrics",
+              "reference/lighthouse-scores",
+              "reference/performance-budgets"
+            ]
+          },
+          {
+            "group": "Standards",
+            "pages": [
+              "reference/wcag",
+              "reference/structured-data"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "reference/tools",
+              "reference/changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Comprehensive Lighthouse-based audits (150+ checks)",
+    "Core Web Vitals optimization (LCP, INP, CLS)",
+    "WCAG 2.1 accessibility compliance",
+    "SEO optimization with structured data",
+    "Framework-agnostic (React, Vue, Angular, etc.)",
+    "Best practices for security and modern standards"
+  ],
+  "publicApiSurface": [
+    "web-quality-audit - Comprehensive quality review across all categories",
+    "performance - Loading speed and runtime efficiency optimization",
+    "core-web-vitals - LCP, INP, and CLS specific optimizations",
+    "accessibility - WCAG compliance and screen reader support",
+    "seo - Search engine optimization and crawlability",
+    "best-practices - Security, modern APIs, and code quality"
+  ]
+}

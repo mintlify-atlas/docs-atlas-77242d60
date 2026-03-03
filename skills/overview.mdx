@@ -1,0 +1,214 @@
+---
+title: Skills Overview
+description: Complete reference for all six Web Quality Skills - automated quality checks and optimizations
+---
+
+# Skills Overview
+
+Web Quality Skills is a collection of specialized skills for improving web application quality based on Google Lighthouse guidelines. Each skill focuses on a specific aspect of web quality, providing targeted analysis and actionable recommendations.
+
+## Available Skills
+
+<CardGroup cols={2}>
+  <Card title="Web Quality Audit" icon="clipboard-check" href="/skills/web-quality-audit">
+    Comprehensive quality review covering all aspects of web performance, accessibility, SEO, and best practices
+  </Card>
+  
+  <Card title="Performance" icon="gauge-high" href="/skills/performance">
+    Deep performance optimization for faster loading and better user experience
+  </Card>
+  
+  <Card title="Core Web Vitals" icon="heart-pulse" href="/skills/core-web-vitals">
+    Targeted optimization for LCP, INP, and CLS metrics that affect search ranking
+  </Card>
+  
+  <Card title="Accessibility" icon="universal-access" href="/skills/accessibility">
+    WCAG 2.1 compliance and inclusive design patterns
+  </Card>
+  
+  <Card title="SEO" icon="magnifying-glass" href="/skills/seo">
+    Search engine optimization including technical SEO and structured data
+  </Card>
+  
+  <Card title="Best Practices" icon="shield-check" href="/skills/best-practices">
+    Security, browser compatibility, and modern web standards
+  </Card>
+</CardGroup>
+
+## Skill Comparison
+
+| Skill | Focus Area | When to Use | Typical Issues Found |
+|-------|-----------|-------------|---------------------|
+| **Web Quality Audit** | Comprehensive review | Full site audit, before launch | 150+ checks across all categories |
+| **Performance** | Loading speed & runtime | "Site is slow", optimization | Resource loading, JavaScript optimization |
+| **Core Web Vitals** | LCP, INP, CLS | Search ranking, page experience | Layout shifts, slow interactions |
+| **Accessibility** | WCAG compliance | Inclusive design, legal compliance | Color contrast, keyboard access |
+| **SEO** | Search visibility | Improve rankings, discoverability | Meta tags, structured data |
+| **Best Practices** | Security & standards | Code quality, modernization | Vulnerabilities, deprecated APIs |
+
+## When to Use Each Skill
+
+### Web Quality Audit
+
+Use when you need a comprehensive overview of all quality issues. This is the orchestrator skill that coordinates the other specialized skills.
+
+**Trigger phrases:**
+- "Audit my site"
+- "Review web quality"
+- "Run lighthouse audit"
+- "Check page quality"
+- "Optimize my website"
+
+**What it checks:** Performance (40%), Accessibility (30%), SEO (15%), Best Practices (15%)
+
+### Performance
+
+Use for deep performance optimization when you need to improve loading speed and runtime efficiency.
+
+**Trigger phrases:**
+- "Speed up my site"
+- "Optimize performance"
+- "Reduce load time"
+- "Fix slow loading"
+- "Performance audit"
+
+**What it optimizes:** Critical rendering path, resource loading, caching, JavaScript optimization, image optimization
+
+### Core Web Vitals
+
+Use when specifically targeting Google's Core Web Vitals metrics for search ranking.
+
+**Trigger phrases:**
+- "Improve Core Web Vitals"
+- "Fix LCP"
+- "Reduce CLS"
+- "Optimize INP"
+- "Fix layout shifts"
+
+**What it measures:** LCP (loading), INP (interactivity), CLS (visual stability)
+
+### Accessibility
+
+Use for WCAG compliance and ensuring your site is usable by everyone, including people with disabilities.
+
+**Trigger phrases:**
+- "Improve accessibility"
+- "A11y audit"
+- "WCAG compliance"
+- "Screen reader support"
+- "Keyboard navigation"
+
+**What it covers:** POUR principles (Perceivable, Operable, Understandable, Robust)
+
+### SEO
+
+Use for improving search engine visibility and rankings.
+
+**Trigger phrases:**
+- "Improve SEO"
+- "Optimize for search"
+- "Fix meta tags"
+- "Add structured data"
+- "Sitemap optimization"
+
+**What it optimizes:** Technical SEO, on-page SEO, structured data, mobile SEO
+
+### Best Practices
+
+Use for security audits, code modernization, and ensuring compliance with web standards.
+
+**Trigger phrases:**
+- "Apply best practices"
+- "Security audit"
+- "Modernize code"
+- "Code quality review"
+- "Check for vulnerabilities"
+
+**What it covers:** HTTPS, CSP, security headers, deprecated APIs, code quality
+
+## How Skills Work Together
+
+The **Web Quality Audit** skill acts as an orchestrator that coordinates all other skills:
+
+```mermaid
+graph TD
+    A[Web Quality Audit] --> B[Performance]
+    A --> C[Core Web Vitals]
+    A --> D[Accessibility]
+    A --> E[SEO]
+    A --> F[Best Practices]
+    
+    B --> C
+    C -.->|References| B
+    E -.->|References| C
+```
+
+### Skill Relationships
+
+- **Web Quality Audit** → Runs comprehensive checks using guidelines from all other skills
+- **Core Web Vitals** → Builds on **Performance** skill for specific metrics
+- **SEO** → References **Core Web Vitals** since they affect search ranking
+- **All skills** → Reference back to **Web Quality Audit** for comprehensive reviews
+
+## Severity Levels
+
+All skills use consistent severity classifications:
+
+| Level | Description | Action | Examples |
+|-------|-------------|--------|----------|
+| **Critical** | Security vulnerabilities, complete failures | Fix immediately | Mixed content, vulnerable libraries |
+| **High** | Core Web Vitals failures, major barriers | Fix before launch | Poor LCP, missing alt text |
+| **Medium** | Performance opportunities, SEO improvements | Fix within sprint | Unoptimized images, missing meta |
+| **Low** | Minor optimizations, code quality | Fix when convenient | Code style, minor redundancies |
+
+## Quick Start Checklists
+
+### Before Every Deploy
+- [ ] Core Web Vitals passing (LCP < 2.5s, INP < 200ms, CLS < 0.1)
+- [ ] No accessibility errors (run axe or Lighthouse)
+- [ ] No console errors
+- [ ] HTTPS working correctly
+- [ ] Meta tags present (title, description)
+
+### Weekly Review
+- [ ] Check Search Console for issues
+- [ ] Review Core Web Vitals trends
+- [ ] Update dependencies (`npm audit`)
+- [ ] Test with screen reader
+
+### Monthly Deep Dive
+- [ ] Full Lighthouse audit
+- [ ] Performance profiling
+- [ ] Accessibility audit with real users
+- [ ] SEO keyword review
+
+## Measurement Tools
+
+| Tool | Purpose | Best For |
+|------|---------|----------|
+| **Chrome DevTools** | Live debugging | Development, profiling |
+| **Lighthouse** | Comprehensive audits | All-in-one testing |
+| **PageSpeed Insights** | Real user data + lab | Core Web Vitals |
+| **Search Console** | Search performance | SEO, indexing |
+| **axe DevTools** | Accessibility testing | WCAG compliance |
+| **WebPageTest** | Detailed performance | Network analysis |
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Run a Complete Audit" icon="clipboard-check" href="/skills/web-quality-audit">
+    Start with a comprehensive quality review
+  </Card>
+  
+  <Card title="Optimize Core Web Vitals" icon="heart-pulse" href="/skills/core-web-vitals">
+    Focus on metrics that affect search ranking
+  </Card>
+  
+  <Card title="Improve Performance" icon="gauge-high" href="/skills/performance">
+    Make your site faster
+  </Card>
+  
+  <Card title="Fix Accessibility" icon="universal-access" href="/skills/accessibility">
+    Ensure your site works for everyone
+  </Card>
+</CardGroup>

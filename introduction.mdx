@@ -1,0 +1,314 @@
+---
+title: Introduction to Web Quality Skills
+description: An SDK library of AI Agent Skills that help you build performant, accessible, and SEO-optimized web experiences based on Lighthouse and Core Web Vitals.
+---
+
+# Web Quality Skills
+
+A comprehensive collection of [Agent Skills](https://agentskills.io/) for optimizing web projects based on [Google Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) guidelines and Core Web Vitals best practices.
+
+**Stack-agnostic.** Works with any framework: React, Vue, Angular, Svelte, Next.js, Nuxt, Astro, plain HTML, and more.
+
+## Why Web Quality Skills?
+
+While interface guidelines tell you *what* to build, Web Quality Skills tell you *how* to build it performantly, accessibly, and optimally for search engines. These skills encode the collective wisdom from:
+
+<CardGroup cols={2}>
+  <Card title="150+ Lighthouse Audits" icon="gauge-high">
+    Comprehensive checks across Performance, Accessibility, SEO, and Best Practices
+  </Card>
+  <Card title="Core Web Vitals" icon="bolt">
+    LCP, INP, and CLS optimization patterns that affect Google Search ranking
+  </Card>
+  <Card title="WCAG 2.1 Standards" icon="universal-access">
+    Full accessibility compliance following international guidelines
+  </Card>
+  <Card title="Real-World Patterns" icon="code">
+    Battle-tested performance engineering and modern SEO requirements
+  </Card>
+</CardGroup>
+
+## Key Features
+
+<AccordionGroup>
+  <Accordion title="Framework Agnostic" icon="layer-group">
+    Works seamlessly with React, Vue, Angular, Svelte, Next.js, Nuxt, Astro, or plain HTML. Skills provide vanilla patterns with framework-specific optimizations.
+  </Accordion>
+  
+  <Accordion title="Automated Auditing" icon="robot">
+    AI agents automatically detect quality issues and provide specific, actionable recommendations with code examples.
+  </Accordion>
+  
+  <Accordion title="Severity Prioritization" icon="list-check">
+    Issues categorized by impact (Critical, High, Medium, Low) so you know what to fix first.
+  </Accordion>
+  
+  <Accordion title="Proven Thresholds" icon="chart-line">
+    Clear performance budgets and metrics targets:
+    - Core Web Vitals: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1
+    - Lighthouse scores: Performance ≥ 90, Accessibility = 100
+    - Resource budgets: Total < 1.5 MB, JS < 300 KB, CSS < 100 KB
+  </Accordion>
+</AccordionGroup>
+
+## Available Skills
+
+Web Quality Skills provides six specialized skills that AI coding agents can invoke:
+
+<CardGroup cols={2}>
+  <Card title="Web Quality Audit" icon="clipboard-check" href="/skills/web-quality-audit">
+    Comprehensive quality review across all categories. Use for full-site audits.
+    
+    **Triggers:** "audit my site", "quality review", "lighthouse audit"
+  </Card>
+  
+  <Card title="Performance" icon="gauge-high" href="/skills/performance">
+    Loading speed, runtime efficiency, and resource optimization.
+    
+    **Triggers:** "speed up", "optimize performance", "reduce load time"
+  </Card>
+  
+  <Card title="Core Web Vitals" icon="bolt" href="/skills/core-web-vitals">
+    LCP, INP, and CLS specific optimizations for page experience.
+    
+    **Triggers:** "improve Core Web Vitals", "fix LCP", "reduce CLS"
+  </Card>
+  
+  <Card title="Accessibility" icon="universal-access" href="/skills/accessibility">
+    WCAG compliance, screen reader support, keyboard navigation.
+    
+    **Triggers:** "improve accessibility", "WCAG audit", "a11y review"
+  </Card>
+  
+  <Card title="SEO" icon="magnifying-glass" href="/skills/seo">
+    Search engine optimization, crawlability, and structured data.
+    
+    **Triggers:** "optimize for SEO", "improve search ranking"
+  </Card>
+  
+  <Card title="Best Practices" icon="shield-check" href="/skills/best-practices">
+    Security headers, modern APIs, and code quality patterns.
+    
+    **Triggers:** "apply best practices", "security audit"
+  </Card>
+</CardGroup>
+
+## Real-World Use Cases
+
+<Tabs>
+  <Tab title="E-commerce">
+    **Challenge:** Product pages loading slowly, impacting conversion rates.
+    
+    **Solution:** Use the Performance and Core Web Vitals skills to:
+    - Optimize hero product images with WebP/AVIF formats
+    - Implement lazy loading for below-fold images
+    - Reduce JavaScript bundle size with code splitting
+    - Achieve LCP < 2.5s for better user experience
+    
+    **Result:** 40% faster page loads, improved search rankings, higher conversion rates.
+  </Tab>
+  
+  <Tab title="SaaS Dashboard">
+    **Challenge:** Complex dashboard with accessibility barriers for users with disabilities.
+    
+    **Solution:** Use the Accessibility skill to:
+    - Add keyboard navigation for all interactive elements
+    - Implement proper ARIA labels for screen readers
+    - Fix color contrast issues (achieve 4.5:1 ratio)
+    - Add skip links for keyboard users
+    
+    **Result:** WCAG 2.1 AA compliance, expanded user base, legal compliance.
+  </Tab>
+  
+  <Tab title="Content Site">
+    **Challenge:** Poor search visibility despite good content.
+    
+    **Solution:** Use the SEO skill to:
+    - Add structured data (JSON-LD) for rich snippets
+    - Optimize meta tags and heading hierarchy
+    - Improve mobile-friendliness and page speed
+    - Generate XML sitemap
+    
+    **Result:** 3x increase in organic traffic, featured snippets in search results.
+  </Tab>
+  
+  <Tab title="Marketing Landing Page">
+    **Challenge:** Third-party widgets slowing down landing page.
+    
+    **Solution:** Use the Web Quality Audit skill to:
+    - Identify performance bottlenecks from analytics/chat widgets
+    - Implement facade pattern for embedded content
+    - Defer non-critical scripts
+    - Optimize INP by reducing main thread blocking
+    
+    **Result:** Page load time reduced from 8s to 2.1s, better ad performance.
+  </Tab>
+</Tabs>
+
+## Get Started
+
+<CardGroup cols={3}>
+  <Card title="Quick Start" icon="rocket" href="/get-started/quickstart">
+    Run your first audit in under 5 minutes
+  </Card>
+  
+  <Card title="Installation" icon="download" href="/get-started/installation">
+    Install skills for your AI coding agent
+  </Card>
+  
+  <Card title="Skills Overview" icon="book" href="/skills/overview">
+    Learn about all available skills
+  </Card>
+</CardGroup>
+
+## Performance Targets
+
+Here are the recommended thresholds that Web Quality Skills help you achieve:
+
+### Core Web Vitals
+
+| Metric | Good | Needs Improvement | Poor |
+|--------|------|-------------------|------|
+| **LCP** (Largest Contentful Paint) | ≤ 2.5s | 2.5s – 4.0s | > 4.0s |
+| **INP** (Interaction to Next Paint) | ≤ 200ms | 200ms – 500ms | > 500ms |
+| **CLS** (Cumulative Layout Shift) | ≤ 0.1 | 0.1 – 0.25 | > 0.25 |
+
+### Performance Budgets
+
+| Resource Type | Budget | Rationale |
+|---------------|--------|--------|
+| Total page weight | < 1.5 MB | 3G loads in ~4s |
+| JavaScript (compressed) | < 300 KB | Parsing + execution time |
+| CSS (compressed) | < 100 KB | Render blocking |
+| Images (above-fold) | < 500 KB | LCP impact |
+| Fonts | < 100 KB | FOIT/FOUT prevention |
+| Third-party scripts | < 200 KB | Uncontrolled latency |
+
+### Lighthouse Score Targets
+
+| Category | Target Score |
+|----------|-------------|
+| Performance | ≥ 90 |
+| Accessibility | 100 |
+| Best Practices | ≥ 95 |
+| SEO | ≥ 95 |
+
+<Note>
+Google measures Core Web Vitals at the **75th percentile** — meaning 75% of your page visits must meet "Good" thresholds to pass.
+</Note>
+
+## Framework Support
+
+Web Quality Skills are framework-agnostic, but include specific optimization patterns for popular frameworks:
+
+<CodeGroup>
+```jsx React/Next.js
+// Use next/image for automatic optimization
+import Image from 'next/image'
+
+<Image 
+  src="/hero.jpg" 
+  priority 
+  width={1200} 
+  height={600}
+  alt="Hero image"
+/>
+
+// Dynamic imports for code splitting
+const HeavyComponent = dynamic(() => import('./Heavy'), { 
+  ssr: false 
+})
+```
+
+```vue Vue/Nuxt
+<!-- Use nuxt/image with preload -->
+<NuxtImg 
+  src="/hero.jpg" 
+  preload 
+  loading="eager"
+  width="1200"
+  height="600"
+  alt="Hero image"
+/>
+
+<!-- Async components -->
+<component :is="() => import('./Heavy.vue')" />
+```
+
+```svelte Svelte/SvelteKit
+<!-- Lazy loading with await -->
+{#await import('./Heavy.svelte')}
+  <Loading />
+{:then Component}
+  <Component.default />
+{/await}
+
+<!-- Optimized image -->
+<img 
+  src="/hero.jpg"
+  width="1200"
+  height="600"
+  loading="eager"
+  alt="Hero image"
+/>
+```
+
+```astro Astro
+---
+import { Image } from 'astro:assets'
+import heroImage from '../assets/hero.jpg'
+---
+
+<!-- Automatic optimization -->
+<Image 
+  src={heroImage} 
+  alt="Hero image"
+  loading="eager"
+/>
+
+<!-- Partial hydration -->
+<HeavyComponent client:visible />
+```
+
+```html Vanilla HTML
+<!-- Responsive images with modern formats -->
+<picture>
+  <source type="image/avif" srcset="hero.avif">
+  <source type="image/webp" srcset="hero.webp">
+  <img 
+    src="hero.jpg" 
+    width="1200" 
+    height="600"
+    loading="eager"
+    alt="Hero image"
+  >
+</picture>
+
+<!-- Native lazy loading -->
+<img src="product.jpg" loading="lazy" alt="Product">
+```
+</CodeGroup>
+
+## Community and Support
+
+<CardGroup cols={2}>
+  <Card title="GitHub Repository" icon="github" href="https://github.com/addyosmani/web-quality-skills">
+    View source code, report issues, and contribute
+  </Card>
+  
+  <Card title="Agent Skills Spec" icon="file-code" href="https://agentskills.io/specification">
+    Learn about the Agent Skills specification
+  </Card>
+  
+  <Card title="Lighthouse Docs" icon="lighthouse" href="https://developer.chrome.com/docs/lighthouse/">
+    Official Google Lighthouse documentation
+  </Card>
+  
+  <Card title="Web Vitals Guide" icon="bolt" href="https://web.dev/articles/vitals">
+    Learn more about Core Web Vitals
+  </Card>
+</CardGroup>
+
+<Tip>
+**Built with insights from the Chrome DevTools team, web performance experts, and accessibility advocates to help developers create high-quality web experiences.**
+</Tip>

@@ -1,0 +1,582 @@
+---
+title: Creating Custom Skills
+description: Guide for contributors to create new Web Quality Skills following the Agent Skills specification
+---
+
+Web Quality Skills follow the [Agent Skills specification](https://agentskills.io/specification). This guide shows you how to create new skills or extend existing ones.
+
+## Skill Structure
+
+Each skill follows a consistent directory structure:
+
+```
+skills/
+└── your-skill-name/          # kebab-case directory name
+    ├── SKILL.md               # Main skill file (REQUIRED)
+    ├── scripts/               # Optional automation scripts
+    │   └── analyze-*.sh       # Bash scripts for auditing
+    └── references/            # Optional detailed documentation
+        └── TOPIC.md           # Deep-dive reference material
+```
+
+### Naming Conventions
+
+<AccordionGroup>
+  <Accordion title="Skill Directory">
+    **Format:** `kebab-case`
+
+    **Examples:**
+    - `core-web-vitals`
+    - `web-quality-audit`
+    - `best-practices`
+
+    **Guidelines:**
+    - Use lowercase letters and hyphens
+    - Be descriptive but concise
+    - Avoid abbreviations unless widely known
+  </Accordion>
+
+  <Accordion title="SKILL.md File">
+    **Format:** `SKILL.md` (all uppercase)
+
+    This is the **required** main file that AI agents will load.
+
+    **Requirements:**
+    - Must be exactly named `SKILL.md`
+    - Must include valid YAML frontmatter
+    - Keep under 500 lines (use `references/` for details)
+  </Accordion>
+
+  <Accordion title="Scripts">
+    **Format:** `kebab-case.sh`
+
+    **Examples:**
+    - `analyze-performance.sh`
+    - `check-accessibility.sh`
+    - `measure-vitals.sh`
+
+    **Guidelines:**
+    - Use `.sh` extension for shell scripts
+    - Make executable: `chmod +x script.sh`
+    - Include shebang: `#!/bin/bash`
+  </Accordion>
+
+  <Accordion title="References">
+    **Format:** `UPPERCASE.md`
+
+    **Examples:**
+    - `LCP.md` (for LCP deep dive)
+    - `WCAG.md` (for WCAG guidelines)
+    - `ARIA.md` (for ARIA patterns)
+
+    **Guidelines:**
+    - Use uppercase for better visibility
+    - One topic per file
+    - Keep under 200 lines when possible
+  </Accordion>
+</AccordionGroup>
+
+## SKILL.md Structure
+
+Every `SKILL.md` file must follow this template:
+
+```markdown
+---
+name: skill-name
+description: One sentence describing when to use this skill. Include trigger phrases.
+license: MIT
+metadata:
+  author: web-quality-skills
+  version: "1.0"
+---
+
+# Skill Title
+
+Brief description of what the skill does (1-2 paragraphs).
+
+## How it works
+
+1. First step in the process
+2. Second step in the process
+3. Third step in the process
+
+## Guidelines
+
+Categorized rules with clear formatting.
+
+### Category 1
+
+* **Guideline title.** Concise explanation with specific values.
+* **Another guideline.** More details with code examples.
+
+### Category 2
+
+* **More guidelines.** Following the same pattern.
+
+## Examples
+
+Practical code examples showing before/after.
+
+**Bad:**
+```html
+<img src="hero.jpg">
+```
+
+**Good:**
+```html
+<img src="hero.jpg" width="1200" height="600" alt="Hero image" loading="lazy">
+```
+
+## References
+
+Links to additional documentation files.
+
+- [Detailed topic](../references/TOPIC.md)
+- [External resource](https://example.com)
+```
+
+### Frontmatter Requirements
+
+<Steps>
+  <Step title="Name Field">
+    **Format:** `kebab-case`, matches directory name
+
+    ```yaml
+    name: core-web-vitals
+    ```
+
+    This is how the skill is referenced programmatically.
+  </Step>
+
+  <Step title="Description Field">
+    **Critical:** This determines when the skill activates!
+
+    ```yaml
+    description: Optimize Core Web Vitals (LCP, INP, CLS) for better page experience and search ranking. Use when asked to "improve Core Web Vitals", "fix LCP", "reduce CLS", "optimize INP", "page experience optimization", or "fix layout shifts".
+    ```
+
+    **Include:**
+    - What the skill does (first sentence)
+    - Trigger phrases in quotes
+    - Related terms and synonyms
+
+    **Examples of good trigger phrases:**
+    - "audit my site"
+    - "improve accessibility"
+    - "fix LCP"
+    - "optimize performance"
+  </Step>
+
+  <Step title="License & Metadata">
+    ```yaml
+    license: MIT
+    metadata:
+      author: web-quality-skills
+      version: "1.0"
+    ```
+
+    - Use MIT license for consistency
+    - Start at version "1.0"
+    - Increment version when updating
+  </Step>
+</Steps>
+
+## Content Guidelines
+
+### Writing Guidelines
+
+<Tabs>
+  <Tab title="Guidelines Format">
+    Each guideline should follow this pattern:
+
+    ```markdown
+    * **Guideline title.** Concise explanation of what to do. Include specific values or thresholds when applicable.
+    ```
+
+    **Example:**
+    ```markdown
+    * **Images have dimensions.** Set explicit `width` and `height` attributes on `<img>` to prevent layout shifts. Use CSS `aspect-ratio` as a fallback.
+    ```
+
+    **Key points:**
+    - Bold title followed by period
+    - Actionable explanation
+    - Include numbers and thresholds
+    - Explain the "why" briefly
+  </Tab>
+
+  <Tab title="Code Examples">
+    Always show the problem and solution:
+
+    ```markdown
+    **Bad:**
+    ```html
+    <img src="hero.jpg">
+    ```
+
+    **Good:**
+    ```html
+    <img src="hero.jpg" width="1200" height="600" alt="Hero image" loading="lazy">
+    ```
+    ```
+
+    Or use ❌ and ✅ emojis:
+
+    ```markdown
+    ```html
+    <!-- ❌ No alt text -->
+    <img src="photo.jpg">
+
+    <!-- ✅ Descriptive alt text -->
+    <img src="photo.jpg" alt="Team celebrating product launch">
+    ```
+    ```
+  </Tab>
+
+  <Tab title="Thresholds & Metrics">
+    Use tables for clarity:
+
+    ```markdown
+    | Metric | Good | Needs improvement | Poor |
+    |--------|------|-------------------|------|
+    | LCP | ≤ 2.5s | 2.5s – 4.0s | > 4.0s |
+    | INP | ≤ 200ms | 200ms – 500ms | > 500ms |
+    | CLS | ≤ 0.1 | 0.1 – 0.25 | > 0.25 |
+    ```
+
+    **Always include:**
+    - Specific numbers
+    - Units of measurement
+    - Source/authority (e.g., "Google recommends...")
+  </Tab>
+
+  <Tab title="Length & Depth">
+    **SKILL.md limits:**
+    - Keep under **500 lines**
+    - Main instructions and examples only
+    - Link to `references/` for deep dives
+
+    **Reference file limits:**
+    - Target **under 200 lines** per file
+    - One topic per file
+    - Include practical examples
+
+    **Why these limits?**
+    - Reduces context consumption for AI agents
+    - Faster skill loading
+    - Better maintainability
+  </Tab>
+</Tabs>
+
+## Script Requirements
+
+Scripts in `scripts/` should follow these patterns:
+
+```bash
+#!/bin/bash
+set -e  # Exit on error
+
+# Cleanup function
+cleanup() {
+  rm -f "$TEMP_FILE"
+}
+trap cleanup EXIT
+
+TEMP_FILE=$(mktemp)
+
+# Status messages to stderr
+echo "Analyzing performance..." >&2
+
+# Analysis logic
+# ...
+
+# Machine-readable output to stdout (JSON preferred)
+echo '{"score": 85, "issues": []}'
+```
+
+### Script Guidelines
+
+<Checklist>
+  - [ ] Use `#!/bin/bash` shebang
+  - [ ] Use `set -e` for fail-fast behavior
+  - [ ] Write status messages to **stderr** (`>&2`)
+  - [ ] Write results to **stdout** (preferably JSON)
+  - [ ] Include cleanup traps for temp files
+  - [ ] Document dependencies clearly
+  - [ ] Test on macOS and Linux if possible
+</Checklist>
+
+### Why Scripts?
+
+**Benefits:**
+- Automation reduces manual work
+- Script output doesn't consume context
+- Reproducible results
+- Can be run in CI/CD pipelines
+
+**When to use:**
+- Performance measurements
+- Automated auditing
+- Data collection
+- Batch processing
+
+## Framework Agnosticism
+
+Skills **must work across all frameworks**. When providing examples:
+
+<Steps>
+  <Step title="Start with Vanilla HTML/CSS/JS">
+    ```html
+    <!-- Show standard web APIs first -->
+    <img src="photo.jpg" loading="lazy" alt="Description">
+    ```
+  </Step>
+
+  <Step title="Add Framework-Specific Sections">
+    ```markdown
+    ## Framework quick fixes
+
+    ### Next.js
+    ```jsx
+    import Image from 'next/image';
+    <Image src="/photo.jpg" width={800} height={600} alt="Description" />
+    ```
+
+    ### Vue/Nuxt
+    ```vue
+    <NuxtImg src="/photo.jpg" width="800" height="600" alt="Description" />
+    ```
+    ```
+  </Step>
+
+  <Step title="Never Require a Specific Framework">
+    ❌ **Bad:** "This skill only works with React"
+
+    ✅ **Good:** "Works with any framework. See framework-specific examples below."
+  </Step>
+</Steps>
+
+## Testing Your Skill
+
+Before submitting, verify:
+
+<Checklist>
+  - [ ] **YAML frontmatter is valid** (no syntax errors)
+  - [ ] **Description includes activation triggers** (how agents find it)
+  - [ ] **Examples actually work** (test the code)
+  - [ ] **All referenced files exist** (no broken links)
+  - [ ] **Follows naming conventions** (kebab-case, UPPERCASE.md)
+  - [ ] **Under 500 lines** (main SKILL.md)
+  - [ ] **Practical over theoretical** (real code, not pseudo-code)
+  - [ ] **Validated against [Agent Skills spec](https://agentskills.io/specification)**
+</Checklist>
+
+### Manual Testing
+
+```bash
+# 1. Validate YAML frontmatter
+# Use an online YAML validator or:
+npx js-yaml skills/your-skill/SKILL.md
+
+# 2. Check line count
+wc -l skills/your-skill/SKILL.md
+# Should be < 500 lines
+
+# 3. Test with an AI agent
+# Load the skill and try trigger phrases:
+# "[Your trigger phrase here]"
+```
+
+## Priority Rules
+
+When creating guidelines, prioritize by impact:
+
+| Priority | Issues | Examples |
+|----------|--------|----------|
+| **Critical** | Security vulnerabilities, complete failures | XSS vulnerabilities, broken auth |
+| **High** | Core Web Vitals failures, major a11y barriers | LCP > 4s, missing form labels |
+| **Medium** | Performance opportunities, SEO improvements | Unoptimized images, missing meta |
+| **Low** | Code style, minor optimizations | Formatting, console logs |
+
+## Example: Creating a New Skill
+
+Let's create a hypothetical "mobile-optimization" skill:
+
+<Steps>
+  <Step title="Create Directory Structure">
+    ```bash
+    mkdir -p skills/mobile-optimization/scripts
+    mkdir -p skills/mobile-optimization/references
+    touch skills/mobile-optimization/SKILL.md
+    ```
+  </Step>
+
+  <Step title="Write SKILL.md Frontmatter">
+    ```markdown
+    ---
+    name: mobile-optimization
+    description: Optimize mobile user experience with responsive design, touch targets, and mobile performance. Use when asked to "optimize for mobile", "improve mobile experience", "fix mobile issues", "responsive design", or "mobile-friendly".
+    license: MIT
+    metadata:
+      author: web-quality-skills
+      version: "1.0"
+    ---
+    ```
+  </Step>
+
+  <Step title="Add Content Sections">
+    ```markdown
+    # Mobile Optimization
+
+    Optimize web experiences for mobile devices...
+
+    ## How it works
+
+    1. Analyze viewport and responsive design
+    2. Check touch target sizes
+    3. Measure mobile performance
+    4. Provide mobile-specific recommendations
+
+    ## Guidelines
+
+    ### Responsive Design
+
+    * **Viewport meta tag.** Set `width=device-width, initial-scale=1`...
+
+    ### Touch Targets
+
+    * **Minimum size 48x48px.** Ensure buttons and links are...
+
+    ## Examples
+
+    **Bad:**
+    ```css
+    .button { padding: 4px; }
+    ```
+
+    **Good:**
+    ```css
+    .button { padding: 12px; min-height: 48px; }
+    ```
+    ```
+  </Step>
+
+  <Step title="Create Reference Material (Optional)">
+    ```bash
+    # Create detailed reference
+    echo "# Mobile Touch Targets" > skills/mobile-optimization/references/TOUCH-TARGETS.md
+    ```
+  </Step>
+
+  <Step title="Add Automation Script (Optional)">
+    ```bash
+    cat > skills/mobile-optimization/scripts/check-mobile.sh << 'EOF'
+    #!/bin/bash
+    set -e
+
+    echo "Checking mobile optimization..." >&2
+    
+    # Analysis logic here
+    
+    echo '{"viewport": "valid", "touchTargets": "passing"}'
+    EOF
+
+    chmod +x skills/mobile-optimization/scripts/check-mobile.sh
+    ```
+  </Step>
+
+  <Step title="Test the Skill">
+    ```bash
+    # Validate structure
+    ls -la skills/mobile-optimization/
+
+    # Check line count
+    wc -l skills/mobile-optimization/SKILL.md
+
+    # Test with AI agent
+    # Load skill and ask: "Optimize my site for mobile"
+    ```
+  </Step>
+</Steps>
+
+## Contributing Your Skill
+
+<Steps>
+  <Step title="Fork the Repository">
+    ```bash
+    # Fork on GitHub, then:
+    git clone https://github.com/YOUR-USERNAME/web-quality-skills.git
+    cd web-quality-skills
+    ```
+  </Step>
+
+  <Step title="Create Your Skill">
+    Follow the structure and guidelines above.
+  </Step>
+
+  <Step title="Test Thoroughly">
+    - Validate YAML
+    - Test code examples
+    - Try with an AI agent
+    - Check line counts
+  </Step>
+
+  <Step title="Submit Pull Request">
+    ```bash
+    git checkout -b add-your-skill-name
+    git add skills/your-skill-name/
+    git commit -m "Add your-skill-name skill"
+    git push origin add-your-skill-name
+    ```
+
+    Then create a PR on GitHub with:
+    - Description of what the skill does
+    - Example trigger phrases
+    - Any special considerations
+  </Step>
+</Steps>
+
+## Updating Existing Skills
+
+When updating skills:
+
+<Checklist>
+  - [ ] Maintain backward compatibility in descriptions
+  - [ ] Update version in frontmatter metadata (e.g., "1.0" → "1.1")
+  - [ ] Document breaking changes in commit message
+  - [ ] Keep existing trigger phrases working
+  - [ ] Test that old usage patterns still work
+</Checklist>
+
+**Version numbering:**
+- **Major** (1.0 → 2.0): Breaking changes, removed features
+- **Minor** (1.0 → 1.1): New features, non-breaking changes  
+- **Patch** (1.1 → 1.1.1): Bug fixes, typos
+
+## Resources
+
+<CardGroup cols={2}>
+  <Card title="Agent Skills Specification" href="https://agentskills.io/specification" icon="link">
+    Official specification for agent skills format
+  </Card>
+  <Card title="Web Quality Skills Repo" href="https://github.com/addyosmani/web-quality-skills" icon="github">
+    Source code and existing skills
+  </Card>
+  <Card title="Lighthouse Documentation" href="https://developer.chrome.com/docs/lighthouse/" icon="link">
+    Audit methodology and best practices
+  </Card>
+  <Card title="WCAG Guidelines" href="https://www.w3.org/WAI/WCAG21/quickref/" icon="link">
+    Accessibility standards reference
+  </Card>
+</CardGroup>
+
+## Questions?
+
+If you have questions about creating skills:
+
+1. Check existing skills for examples
+2. Review the [Agent Skills specification](https://agentskills.io/specification)
+3. Open an issue on GitHub for guidance
+4. Join discussions in the repository
+
+Happy skill creating!

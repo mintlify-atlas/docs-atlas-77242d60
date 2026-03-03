@@ -1,0 +1,527 @@
+---
+title: Installation
+description: Install Web Quality Skills for your AI coding agent (OpenCode, Claude, Cursor, or Codex) in under 2 minutes.
+---
+
+# Installing Web Quality Skills
+
+Web Quality Skills are Agent Skills that work with AI coding agents like OpenCode, Claude Code, Cursor, and Codex. Follow the installation method for your agent below.
+
+<Note>
+**What are Agent Skills?** Agent Skills are specialized instruction sets that extend your AI coding agent's capabilities. Web Quality Skills teach agents to audit and optimize web projects based on Lighthouse and Core Web Vitals.
+</Note>
+
+## Quick Installation
+
+The fastest way to install Web Quality Skills is using the `add-skill` CLI tool:
+
+<Steps>
+  <Step title="Run the add-skill command">
+    Open your terminal and run:
+    
+    <CodeGroup>
+    ```bash npm
+    npx skills add addyosmani/web-quality-skills
+    ```
+    
+    ```bash alternative
+    npx add-skill addyosmani/web-quality-skills
+    ```
+    </CodeGroup>
+    
+    This command automatically installs all six Web Quality Skills to your agent's skills directory.
+  </Step>
+  
+  <Step title="Verify installation">
+    Confirm the skills were installed successfully:
+    
+    ```bash
+    ls ~/.claude/skills/
+    # or for other agents:
+    ls ~/.opencode/skills/
+    ls ~/.cursor/skills/
+    ```
+    
+    You should see six skill directories:
+    - `web-quality-audit/`
+    - `performance/`
+    - `core-web-vitals/`
+    - `accessibility/`
+    - `seo/`
+    - `best-practices/`
+  </Step>
+  
+  <Step title="Start using skills">
+    Skills activate automatically when your request matches their description. Try:
+    
+    ```
+    Audit this page for web quality issues
+    ```
+    
+    Your AI agent will now use the Web Quality Skills to analyze your code!
+  </Step>
+</Steps>
+
+## Installation by Agent
+
+<Tabs>
+  <Tab title="OpenCode">
+    ### OpenCode Installation
+    
+    OpenCode automatically loads skills from `~/.opencode/skills/`.
+    
+    <Steps>
+      <Step title="Install with add-skill">
+        ```bash
+        npx add-skill addyosmani/web-quality-skills
+        ```
+        
+        The tool automatically detects OpenCode and installs to the correct directory.
+      </Step>
+      
+      <Step title="Restart OpenCode">
+        Restart your OpenCode session to load the new skills:
+        
+        ```bash
+        # In VS Code
+        Cmd+Shift+P → "Reload Window"
+        ```
+      </Step>
+      
+      <Step title="Verify">
+        Ask OpenCode:
+        
+        ```
+        What skills do you have available?
+        ```
+        
+        OpenCode should list the six Web Quality Skills.
+      </Step>
+    </Steps>
+    
+    <Tip>
+    OpenCode supports parallel skill execution, so you can run multiple audits simultaneously (e.g., "Check both performance and accessibility").
+    </Tip>
+  </Tab>
+  
+  <Tab title="Claude Desktop">
+    ### Claude Desktop Installation
+    
+    Claude Desktop loads skills from `~/.claude/skills/`.
+    
+    <Steps>
+      <Step title="Install with add-skill">
+        ```bash
+        npx add-skill addyosmani/web-quality-skills
+        ```
+      </Step>
+      
+      <Step title="Restart Claude Desktop">
+        Restart the Claude Desktop app to load the skills.
+      </Step>
+      
+      <Step title="Test the skills">
+        In a new conversation, try:
+        
+        ```
+        Review the accessibility of this HTML page
+        ```
+        
+        Claude will use the accessibility skill to provide a comprehensive audit.
+      </Step>
+    </Steps>
+  </Tab>
+  
+  <Tab title="claude.ai (Web)">
+    ### claude.ai Web Installation
+    
+    For the claude.ai web interface, skills need to be added to Projects or pasted into conversations.
+    
+    <Steps>
+      <Step title="Download the skills">
+        Clone the repository:
+        
+        ```bash
+        git clone https://github.com/addyosmani/web-quality-skills.git
+        cd web-quality-skills
+        ```
+      </Step>
+      
+      <Step title="Add to Project Knowledge">
+        1. Create a new Claude Project
+        2. Go to Project Settings → Knowledge
+        3. Upload the `skills/` directory
+        
+        All six skills will be available in that project.
+      </Step>
+      
+      <Step title="Or paste into conversation">
+        Alternatively, copy the contents of a specific `SKILL.md` file and paste it into your conversation:
+        
+        ```bash
+        # Example: Copy the performance skill
+        cat skills/performance/SKILL.md | pbcopy
+        ```
+        
+        Then paste in your conversation before asking for an audit.
+      </Step>
+    </Steps>
+    
+    <Warning>
+    Pasting skills into conversations consumes more context tokens. For repeated use, add skills to Project Knowledge instead.
+    </Warning>
+  </Tab>
+  
+  <Tab title="Cursor">
+    ### Cursor Installation
+    
+    Cursor loads skills from `~/.cursor/skills/`.
+    
+    <Steps>
+      <Step title="Install with add-skill">
+        ```bash
+        npx add-skill addyosmani/web-quality-skills
+        ```
+      </Step>
+      
+      <Step title="Configure Cursor">
+        Ensure Cursor's agent mode is enabled:
+        
+        1. Open Cursor Settings
+        2. Navigate to Features → Agent
+        3. Enable "Agent Mode"
+      </Step>
+      
+      <Step title="Test the skills">
+        Open a web project and use Cursor's chat:
+        
+        ```
+        Audit this component for Core Web Vitals issues
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+  
+  <Tab title="Codex">
+    ### Codex Installation
+    
+    <Steps>
+      <Step title="Install with add-skill">
+        ```bash
+        npx add-skill addyosmani/web-quality-skills
+        ```
+        
+        The tool detects Codex and installs to `~/.codex/skills/`.
+      </Step>
+      
+      <Step title="Restart Codex">
+        Restart your Codex instance to load the new skills.
+      </Step>
+      
+      <Step title="Invoke skills">
+        Skills activate automatically based on your prompts:
+        
+        ```
+        Optimize the performance of this page
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Manual Installation
+
+If you prefer to install manually or the `add-skill` tool isn't working:
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/addyosmani/web-quality-skills.git
+    cd web-quality-skills
+    ```
+  </Step>
+  
+  <Step title="Copy skills to your agent's directory">
+    <CodeGroup>
+    ```bash Claude
+    cp -r skills/* ~/.claude/skills/
+    ```
+    
+    ```bash OpenCode
+    cp -r skills/* ~/.opencode/skills/
+    ```
+    
+    ```bash Cursor
+    cp -r skills/* ~/.cursor/skills/
+    ```
+    
+    ```bash Codex
+    cp -r skills/* ~/.codex/skills/
+    ```
+    </CodeGroup>
+  </Step>
+  
+  <Step title="Verify directory structure">
+    Confirm the skills directory contains:
+    
+    ```
+    ~/.claude/skills/
+    ├── web-quality-audit/
+    │   ├── SKILL.md
+    │   ├── scripts/
+    │   └── references/
+    ├── performance/
+    │   ├── SKILL.md
+    │   └── ...
+    ├── core-web-vitals/
+    ├── accessibility/
+    ├── seo/
+    └── best-practices/
+    ```
+  </Step>
+  
+  <Step title="Restart your agent">
+    Restart your AI coding agent to load the skills.
+  </Step>
+</Steps>
+
+## Configuration
+
+### Customizing Skill Behavior
+
+You can customize how skills behave by editing the `SKILL.md` files:
+
+<Accordion title="Adjust trigger phrases">
+  Edit the `description` field in the YAML frontmatter to change when skills activate:
+  
+  ```yaml
+  ---
+  name: performance
+  description: Optimize web performance. Use when asked to "speed up", "optimize performance", or "make faster"
+  ---
+  ```
+  
+  Add your own trigger phrases to match your team's vocabulary.
+</Accordion>
+
+<Accordion title="Modify thresholds">
+  Change performance budgets or scoring thresholds in the skill content:
+  
+  ```markdown
+  ## Performance budget
+  
+  | Resource | Budget |
+  |----------|--------|
+  | JavaScript | < 500 KB | <!-- Changed from 300 KB -->
+  ```
+</Accordion>
+
+<Accordion title="Add framework-specific patterns">
+  Add custom optimization patterns for your framework in the relevant sections:
+  
+  ```markdown
+  ### Remix
+  // Use Remix's built-in optimizations
+  export const links = () => [
+    { rel: "preload", href: "/hero.jpg", as: "image" }
+  ]
+  ```
+</Accordion>
+
+## Advanced Configuration
+
+<CodeGroup>
+```yaml Skill Priority
+# Create ~/.claude/skills.config.yaml
+skills:
+  priority:
+    - web-quality-audit  # Always try this first
+    - performance
+    - accessibility
+  disabled:
+    - seo  # Disable if not needed
+```
+
+```yaml Custom Metrics
+# Add to SKILL.md frontmatter
+metadata:
+  author: your-team
+  version: "1.1"
+  custom_thresholds:
+    lcp_target: 2000  # 2s instead of 2.5s
+    cls_target: 0.05  # Stricter than default
+```
+</CodeGroup>
+
+## Verifying Installation
+
+After installation, verify that skills are working correctly:
+
+<Steps>
+  <Step title="Check skills are loaded">
+    Ask your agent:
+    
+    ```
+    What Web Quality Skills do you have available?
+    ```
+    
+    Expected response should list:
+    - web-quality-audit
+    - performance
+    - core-web-vitals
+    - accessibility
+    - seo
+    - best-practices
+  </Step>
+  
+  <Step title="Run a test audit">
+    Create a simple HTML file and ask for an audit:
+    
+    ```html
+    <!-- test.html -->
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>Test Page</title>
+      </head>
+      <body>
+        <img src="photo.jpg">
+        <h1>Hello World</h1>
+      </body>
+    </html>
+    ```
+    
+    Then ask:
+    
+    ```
+    Audit test.html for web quality issues
+    ```
+  </Step>
+  
+  <Step title="Verify output format">
+    The agent should return structured findings with:
+    
+    - ✅ Issue categorization (Critical, High, Medium, Low)
+    - ✅ Specific file locations (e.g., `test.html:7`)
+    - ✅ Impact explanations
+    - ✅ Concrete fix recommendations with code examples
+    
+    <Check>
+    If you see this format, skills are working correctly!
+    </Check>
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Skills not being invoked" icon="triangle-exclamation">
+    **Problem:** Agent doesn't use skills even when prompted.
+    
+    **Solutions:**
+    1. Verify skills are in the correct directory for your agent
+    2. Check YAML frontmatter is valid (no syntax errors)
+    3. Restart your agent to reload skills
+    4. Use more specific trigger phrases (e.g., "Run a Lighthouse audit")
+    5. Explicitly name the skill: "Use the performance skill to analyze this page"
+  </Accordion>
+  
+  <Accordion title="Permission errors during installation" icon="lock">
+    **Problem:** `Permission denied` when copying to skills directory.
+    
+    **Solutions:**
+    ```bash
+    # Option 1: Use sudo (be careful)
+    sudo cp -r skills/* ~/.claude/skills/
+    
+    # Option 2: Fix directory permissions
+    mkdir -p ~/.claude/skills
+    chmod 755 ~/.claude/skills
+    
+    # Option 3: Use user-specific directory
+    export CLAUDE_SKILLS_DIR=~/my-skills
+    cp -r skills/* $CLAUDE_SKILLS_DIR/
+    ```
+  </Accordion>
+  
+  <Accordion title="Skills directory not found" icon="folder-open">
+    **Problem:** Agent's skills directory doesn't exist.
+    
+    **Solution:**
+    ```bash
+    # Create the directory first
+    mkdir -p ~/.claude/skills
+    # Or for other agents:
+    mkdir -p ~/.opencode/skills
+    mkdir -p ~/.cursor/skills
+    ```
+  </Accordion>
+  
+  <Accordion title="add-skill command not found" icon="terminal">
+    **Problem:** `add-skill` CLI tool not working.
+    
+    **Solutions:**
+    1. Ensure Node.js is installed: `node --version` (need 18+)
+    2. Use npx instead: `npx add-skill ...`
+    3. Install globally: `npm install -g add-skill`
+    4. Fall back to manual installation (see above)
+  </Accordion>
+  
+  <Accordion title="Skills causing errors" icon="bug">
+    **Problem:** Agent shows errors when trying to use skills.
+    
+    **Solutions:**
+    1. Check SKILL.md files have proper YAML frontmatter
+    2. Validate markdown syntax
+    3. Remove and reinstall skills:
+       ```bash
+       rm -rf ~/.claude/skills/
+       npx add-skill addyosmani/web-quality-skills
+       ```
+    4. Report issues at [GitHub Issues](https://github.com/addyosmani/web-quality-skills/issues)
+  </Accordion>
+</AccordionGroup>
+
+## Updating Skills
+
+To update to the latest version of Web Quality Skills:
+
+<CodeGroup>
+```bash Automatic Update
+# Using add-skill (recommended)
+npx add-skill addyosmani/web-quality-skills --force
+```
+
+```bash Manual Update
+# Pull latest changes
+cd web-quality-skills
+git pull origin main
+
+# Copy updated skills
+cp -r skills/* ~/.claude/skills/
+```
+</CodeGroup>
+
+<Tip>
+Skills follow [semantic versioning](https://semver.org/). Check the `metadata.version` field in each SKILL.md to see the current version.
+</Tip>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start Guide" icon="rocket" href="/get-started/quickstart">
+    Run your first web quality audit
+  </Card>
+  
+  <Card title="Skills Overview" icon="book" href="/skills/overview">
+    Learn about each skill in detail
+  </Card>
+  
+  <Card title="Core Web Vitals" icon="bolt" href="/skills/core-web-vitals">
+    Deep dive into LCP, INP, and CLS optimization
+  </Card>
+  
+  <Card title="Examples" icon="code" href="/examples">
+    See real-world optimization examples
+  </Card>
+</CardGroup>

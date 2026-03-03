@@ -1,0 +1,435 @@
+---
+title: Skill Activation
+description: How skills activate based on user prompts and orchestrate with each other
+---
+
+## How Skills Activate
+
+Skills activate automatically when a user's request matches the skill's description. The description in the YAML frontmatter contains trigger phrases that AI agents use to determine relevance.
+
+<Note>
+You don't explicitly invoke skills - they activate automatically when your request matches their trigger phrases. This creates a natural, conversational experience.
+</Note>
+
+## Trigger Phrases by Skill
+
+Each Web Quality Skill includes specific trigger phrases in its description:
+
+### 1. Web Quality Audit
+
+<Tabs>
+  <Tab title="Trigger Phrases">
+    - "audit my site"
+    - "review web quality"
+    - "run lighthouse audit"
+    - "check page quality"
+    - "optimize my website"
+  </Tab>
+  <Tab title="Description">
+    ```yaml
+    description: Comprehensive web quality audit covering performance, 
+    accessibility, SEO, and best practices. Use when asked to 
+    "audit my site", "review web quality", "run lighthouse audit", 
+    "check page quality", or "optimize my website".
+    ```
+  </Tab>
+  <Tab title="What It Does">
+    - Runs comprehensive quality review
+    - Covers 150+ checks across all categories
+    - Categorizes by severity (Critical, High, Medium, Low)
+    - Orchestrates other skills for deep analysis
+  </Tab>
+</Tabs>
+
+### 2. Performance
+
+<Tabs>
+  <Tab title="Trigger Phrases">
+    - "speed up my site"
+    - "optimize performance"
+    - "reduce load time"
+    - "fix slow loading"
+    - "improve page speed"
+    - "performance audit"
+  </Tab>
+  <Tab title="Description">
+    ```yaml
+    description: Optimize web performance for faster loading and better 
+    user experience. Use when asked to "speed up my site", 
+    "optimize performance", "reduce load time", "fix slow loading", 
+    "improve page speed", or "performance audit".
+    ```
+  </Tab>
+  <Tab title="What It Does">
+    - Optimizes loading speed and runtime efficiency
+    - Analyzes resource optimization opportunities
+    - Provides performance budget recommendations
+    - Focuses on critical rendering path
+  </Tab>
+</Tabs>
+
+### 3. Core Web Vitals
+
+<Tabs>
+  <Tab title="Trigger Phrases">
+    - "improve Core Web Vitals"
+    - "fix LCP"
+    - "reduce CLS"
+    - "optimize INP"
+    - "page experience optimization"
+    - "fix layout shifts"
+  </Tab>
+  <Tab title="Description">
+    ```yaml
+    description: Optimize Core Web Vitals (LCP, INP, CLS) for better 
+    page experience and search ranking. Use when asked to 
+    "improve Core Web Vitals", "fix LCP", "reduce CLS", "optimize INP", 
+    "page experience optimization", or "fix layout shifts".
+    ```
+  </Tab>
+  <Tab title="What It Does">
+    - Targets the three Core Web Vitals metrics
+    - Provides metric-specific optimization strategies
+    - Includes debugging code snippets
+    - Focuses on Google Search ranking signals
+  </Tab>
+</Tabs>
+
+### 4. Accessibility
+
+<Tabs>
+  <Tab title="Trigger Phrases">
+    - "improve accessibility"
+    - "a11y audit"
+    - "WCAG compliance"
+    - "screen reader support"
+    - "keyboard navigation"
+    - "make accessible"
+  </Tab>
+  <Tab title="Description">
+    ```yaml
+    description: Audit and improve web accessibility following WCAG 2.1 
+    guidelines. Use when asked to "improve accessibility", "a11y audit", 
+    "WCAG compliance", "screen reader support", "keyboard navigation", 
+    or "make accessible".
+    ```
+  </Tab>
+  <Tab title="What It Does">
+    - Comprehensive WCAG 2.1 compliance review
+    - Covers POUR principles (Perceivable, Operable, Understandable, Robust)
+    - Provides conformance level testing (A, AA, AAA)
+    - Includes screen reader testing guidance
+  </Tab>
+</Tabs>
+
+### 5. SEO
+
+<Tabs>
+  <Tab title="Trigger Phrases">
+    - "improve SEO"
+    - "optimize for search"
+    - "fix meta tags"
+    - "add structured data"
+    - "sitemap optimization"
+    - "search engine optimization"
+  </Tab>
+  <Tab title="Description">
+    ```yaml
+    description: Optimize for search engine visibility and ranking. 
+    Use when asked to "improve SEO", "optimize for search", 
+    "fix meta tags", "add structured data", "sitemap optimization", 
+    or "search engine optimization".
+    ```
+  </Tab>
+  <Tab title="What It Does">
+    - Technical SEO optimization
+    - On-page SEO improvements
+    - Structured data implementation (JSON-LD)
+    - Crawlability and indexability analysis
+  </Tab>
+</Tabs>
+
+### 6. Best Practices
+
+<Tabs>
+  <Tab title="Trigger Phrases">
+    - "apply best practices"
+    - "security audit"
+    - "modernize code"
+    - "code quality review"
+    - "check for vulnerabilities"
+  </Tab>
+  <Tab title="Description">
+    ```yaml
+    description: Apply modern web development best practices for security, 
+    compatibility, and code quality. Use when asked to "apply best practices", 
+    "security audit", "modernize code", "code quality review", 
+    or "check for vulnerabilities".
+    ```
+  </Tab>
+  <Tab title="What It Does">
+    - Security best practices (HTTPS, CSP, headers)
+    - Modern JavaScript standards
+    - Browser compatibility checks
+    - Dependency vulnerability scanning
+  </Tab>
+</Tabs>
+
+## Example Activations
+
+Here's how different user requests activate skills:
+
+<Accordion title="Example 1: Single Skill">
+**User:** "Can you help speed up my site?"
+
+**Activated Skill:** Performance
+
+**Why:** The phrase "speed up my site" directly matches the performance skill's trigger phrases.
+
+**Agent Response:**
+- Analyzes performance bottlenecks
+- Checks performance budget adherence
+- Reviews critical rendering path
+- Provides specific optimization recommendations
+</Accordion>
+
+<Accordion title="Example 2: Multiple Skills">
+**User:** "Audit this page for accessibility and SEO issues"
+
+**Activated Skills:** Accessibility + SEO
+
+**Why:** Request mentions both "accessibility" and "SEO" explicitly.
+
+**Agent Response:**
+- Runs accessibility audit using WCAG guidelines
+- Performs SEO analysis for technical and on-page factors
+- Provides separate reports for each area
+- Prioritizes issues by severity
+</Accordion>
+
+<Accordion title="Example 3: Orchestrated Skills">
+**User:** "Run a complete quality audit on my website"
+
+**Activated Skill:** Web Quality Audit (which orchestrates others)
+
+**Why:** "quality audit" matches the web-quality-audit skill.
+
+**Agent Response:**
+- Loads web-quality-audit skill as orchestrator
+- References performance skill for performance checks
+- References accessibility skill for a11y checks
+- References SEO skill for search optimization
+- References best-practices skill for security/code quality
+- Provides comprehensive report across all categories
+</Accordion>
+
+<Accordion title="Example 4: Specific Metric">
+**User:** "My LCP is 4.5 seconds, help me fix it"
+
+**Activated Skill:** Core Web Vitals
+
+**Why:** "LCP" is a specific trigger phrase for core-web-vitals skill.
+
+**Agent Response:**
+- Focuses specifically on LCP optimization
+- Identifies common LCP issues (server response, render blocking, etc.)
+- Provides LCP-specific code examples
+- May load LCP.md reference for deeper guidance
+</Accordion>
+
+## Skill Orchestration
+
+The **Web Quality Audit** skill demonstrates orchestration - using multiple skills together:
+
+```markdown
+## References
+
+For detailed guidelines on specific areas:
+- [Performance Optimization](../performance/SKILL.md)
+- [Core Web Vitals](../core-web-vitals/SKILL.md)
+- [Accessibility](../accessibility/SKILL.md)
+- [SEO](../seo/SKILL.md)
+- [Best Practices](../best-practices/SKILL.md)
+```
+
+### How Orchestration Works
+
+<Steps>
+  <Step title="Entry Point">
+    User request matches the web-quality-audit description
+    ```
+    "Audit my website for quality issues"
+    ```
+  </Step>
+  
+  <Step title="High-Level Analysis">
+    Web quality audit skill provides structure:
+    - Audit categories (Performance, Accessibility, SEO, Best Practices)
+    - Severity levels (Critical, High, Medium, Low)
+    - Output format template
+  </Step>
+  
+  <Step title="Deep Dives">
+    Agent loads specific skills as needed:
+    - Performance skill for detailed performance analysis
+    - Core Web Vitals skill when LCP/INP/CLS issues found
+    - Accessibility skill for WCAG compliance
+    - SEO skill for search optimization
+    - Best Practices skill for security/code quality
+  </Step>
+  
+  <Step title="Unified Report">
+    Results combined into comprehensive audit:
+    - Issues categorized by severity
+    - Specific recommendations from each skill
+    - Prioritized action items
+  </Step>
+</Steps>
+
+## Best Practices for Invoking Skills
+
+### 1. Be Specific When Possible
+
+<Tabs>
+  <Tab title="Less Specific">
+    "Make my site better"
+    
+    **Result:** May activate web-quality-audit for general analysis, but vague.
+  </Tab>
+  <Tab title="More Specific">
+    "Optimize my site's Core Web Vitals, especially LCP"
+    
+    **Result:** Activates core-web-vitals skill with clear focus on LCP.
+  </Tab>
+</Tabs>
+
+### 2. Use Natural Language
+
+<Note>
+You don't need to memorize exact trigger phrases. Natural language works:
+- "How can I make my images load faster?" → Performance skill
+- "Is my site accessible to screen readers?" → Accessibility skill
+- "Why isn't Google finding my pages?" → SEO skill
+</Note>
+
+### 3. Combine Multiple Concerns
+
+```
+"Audit my checkout page for accessibility issues and performance problems"
+```
+
+**Result:** Activates both accessibility and performance skills simultaneously.
+
+### 4. Provide Context
+
+<Tabs>
+  <Tab title="Without Context">
+    "Fix performance"
+    
+    **Result:** Generic performance analysis.
+  </Tab>
+  <Tab title="With Context">
+    "My React app's INP is 350ms on mobile. Users complain buttons feel sluggish."
+    
+    **Result:** Focuses on INP-specific optimizations for React, with emphasis on interaction responsiveness.
+  </Tab>
+</Tabs>
+
+### 5. Reference Specific Metrics
+
+Using metric names activates precise skills:
+
+| Mention | Activates | Focus |
+|---------|-----------|-------|
+| "LCP is slow" | Core Web Vitals | Largest Contentful Paint optimization |
+| "Fix layout shifts" | Core Web Vitals | CLS-specific solutions |
+| "Buttons feel laggy" | Core Web Vitals | INP optimization |
+| "Contrast issues" | Accessibility | WCAG contrast compliance |
+| "Missing meta descriptions" | SEO | On-page SEO |
+
+## Multi-Skill Workflows
+
+Some workflows benefit from using multiple skills in sequence:
+
+### Workflow 1: Pre-Launch Checklist
+
+<Steps>
+  <Step title="Start with Comprehensive Audit">
+    ```
+    "Run a complete quality audit before I launch"
+    ```
+    Activates: **Web Quality Audit**
+  </Step>
+  
+  <Step title="Address Critical Issues">
+    ```
+    "Fix the security vulnerabilities you found"
+    ```
+    Activates: **Best Practices** (for security)
+  </Step>
+  
+  <Step title="Optimize Performance">
+    ```
+    "Now optimize performance to hit Core Web Vitals targets"
+    ```
+    Activates: **Core Web Vitals** + **Performance**
+  </Step>
+  
+  <Step title="Final Accessibility Check">
+    ```
+    "Do a final accessibility audit with screen reader testing"
+    ```
+    Activates: **Accessibility**
+  </Step>
+</Steps>
+
+### Workflow 2: Specific Problem Solving
+
+<Steps>
+  <Step title="Identify Metric Issue">
+    ```
+    "My Lighthouse performance score is 62"
+    ```
+    Activates: **Performance**
+  </Step>
+  
+  <Step title="Drill into Specific Metric">
+    ```
+    "LCP is 4.2s - what's causing it?"
+    ```
+    Activates: **Core Web Vitals** (LCP focus)
+  </Step>
+  
+  <Step title="Implement Fixes">
+    Agent provides LCP-specific optimizations
+  </Step>
+  
+  <Step title="Verify Other Metrics">
+    ```
+    "Check if my accessibility and SEO are good"
+    ```
+    Activates: **Accessibility** + **SEO**
+  </Step>
+</Steps>
+
+## Activation Priority
+
+When multiple skills could apply, agents prioritize based on:
+
+1. **Explicit mentions** - Direct skill names or specific metrics
+2. **Specificity** - More specific skills over general ones
+3. **Context** - Recent conversation history
+4. **Orchestration** - Comprehensive skills that reference others
+
+<Accordion title="Example: Ambiguous Request">
+**User:** "Optimize my homepage"
+
+**Analysis:**
+- Could match: Performance, SEO, Accessibility, Web Quality Audit
+- **Most likely activation:** Web Quality Audit (most comprehensive)
+- **Why:** "Optimize" is vague, so comprehensive audit provides best coverage
+
+**If user clarifies:**
+- "Optimize my homepage speed" → Performance skill
+- "Optimize my homepage for Google" → SEO skill
+</Accordion>

@@ -1,0 +1,400 @@
+---
+title: Optimization Workflows
+description: Step-by-step workflows for auditing, optimizing, and maintaining web quality
+---
+
+This guide walks you through common web quality optimization workflows, from initial audits to ongoing maintenance.
+
+## Full Site Audit Workflow
+
+Use the `web-quality-audit` skill to perform comprehensive quality reviews.
+
+<Steps>
+  <Step title="Run Initial Assessment">
+    Start with automated tools to establish a baseline:
+
+    ```bash
+    # Run Lighthouse audit
+    npx lighthouse https://your-site.com --output html --output-path report.html
+
+    # Or use the web-quality-audit skill
+    # In your AI coding agent:
+    # "Audit my site for web quality issues"
+    ```
+
+    This identifies issues across:
+    - **Performance** (40% of typical issues)
+    - **Accessibility** (30% of typical issues)  
+    - **SEO** (15% of typical issues)
+    - **Best Practices** (15% of typical issues)
+  </Step>
+
+  <Step title="Categorize by Severity">
+    Group findings by impact level:
+
+    | Level | Examples | Action |
+    |-------|----------|--------|
+    | **Critical** | Security vulnerabilities, complete failures | Fix immediately |
+    | **High** | Core Web Vitals failures, major accessibility barriers | Fix before launch |
+    | **Medium** | Performance opportunities, SEO improvements | Fix within sprint |
+    | **Low** | Minor optimizations, code quality | Fix when convenient |
+  </Step>
+
+  <Step title="Address Critical & High Priority Issues">
+    Focus on issues that affect user experience and search ranking:
+
+    **Critical issues to fix first:**
+    - HTTPS not enabled
+    - Security vulnerabilities (check `npm audit`)
+    - Missing accessibility labels on forms
+    - Core Web Vitals failures (LCP > 4s, INP > 500ms, CLS > 0.25)
+
+    **High priority issues:**
+    - Color contrast below 4.5:1
+    - Missing meta tags (title, description)
+    - Images without dimensions (causing CLS)
+    - Render-blocking resources
+  </Step>
+
+  <Step title="Optimize Medium Priority Items">
+    Improvements with measurable impact:
+
+    - Compress and optimize images (WebP/AVIF)
+    - Implement lazy loading for below-fold content
+    - Add structured data (JSON-LD)
+    - Improve internal linking structure
+    - Set up proper caching headers
+  </Step>
+
+  <Step title="Verify Improvements">
+    Re-run tests to confirm fixes:
+
+    ```bash
+    # Compare before/after Lighthouse scores
+    npx lighthouse https://your-site.com --output json
+
+    # Check Core Web Vitals in the field
+    # Visit Google Search Console → Core Web Vitals report
+    ```
+
+    **Target scores:**
+    - Performance: ≥ 90
+    - Accessibility: 100
+    - Best Practices: ≥ 95
+    - SEO: ≥ 95
+  </Step>
+
+  <Step title="Document Findings">
+    Create a record of:
+    - Issues found and fixes applied
+    - Before/after metrics
+    - Remaining technical debt
+    - Recommendations for future work
+  </Step>
+</Steps>
+
+## Performance Optimization Workflow
+
+Systematic approach to improving page speed and Core Web Vitals.
+
+<Steps>
+  <Step title="Measure Current Performance">
+    Establish baseline metrics:
+
+    ```bash
+    # Lab testing (synthetic)
+    npx lighthouse https://your-site.com --only-categories=performance
+
+    # Field testing (real users)
+    # Check Chrome User Experience Report (CrUX)
+    # Or implement web-vitals library:
+    ```
+
+    ```javascript
+    import {onLCP, onINP, onCLS} from 'web-vitals';
+
+    function sendToAnalytics({name, value, rating}) {
+      gtag('event', name, {
+        event_category: 'Web Vitals',
+        value: Math.round(name === 'CLS' ? value * 1000 : value),
+        event_label: rating
+      });
+    }
+
+    onLCP(sendToAnalytics);
+    onINP(sendToAnalytics);
+    onCLS(sendToAnalytics);
+    ```
+  </Step>
+
+  <Step title="Identify LCP Element">
+    Find what's causing slow Largest Contentful Paint:
+
+    ```javascript
+    // Add to your page temporarily
+    new PerformanceObserver((list) => {
+      const entries = list.getEntries();
+      const lastEntry = entries[entries.length - 1];
+      console.log('LCP element:', lastEntry.element);
+      console.log('LCP time:', lastEntry.startTime);
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+    ```
+
+    **Common LCP elements:**
+    - Hero image
+    - Large text block  
+    - Background image
+    - Video poster
+  </Step>
+
+  <Step title="Optimize LCP">
+    Apply targeted fixes:
+
+    <AccordionGroup>
+      <Accordion title="Reduce Server Response Time (TTFB < 800ms)">
+        - Use a CDN for edge caching
+        - Enable Brotli or Gzip compression
+        - Optimize database queries
+        - Use edge functions for dynamic content
+        - Cache HTML at the edge when possible
+      </Accordion>
+
+      <Accordion title="Eliminate Render-Blocking Resources">
+        ```html
+        <!-- Inline critical CSS -->
+        <style>/* Above-fold styles */</style>
+
+        <!-- Defer non-critical CSS -->
+        <link rel="preload" href="/styles.css" as="style" 
+              onload="this.onload=null;this.rel='stylesheet'">
+
+        <!-- Defer JavaScript -->
+        <script defer src="/app.js"></script>
+        ```
+      </Accordion>
+
+      <Accordion title="Preload LCP Image">
+        ```html
+        <link rel="preload" 
+              href="/hero.webp" 
+              as="image" 
+              fetchpriority="high">
+
+        <img src="/hero.webp" 
+             fetchpriority="high" 
+             loading="eager" 
+             width="1200" 
+             height="600" 
+             alt="Hero">
+        ```
+      </Accordion>
+
+      <Accordion title="Optimize Image Format & Size">
+        - Use WebP or AVIF formats
+        - Compress images (80-85% quality)
+        - Serve correctly sized images via `srcset`
+        - Remove unnecessary metadata
+      </Accordion>
+    </AccordionGroup>
+  </Step>
+
+  <Step title="Optimize INP">
+    Improve interaction responsiveness:
+
+    - **Break up long tasks** (> 50ms)
+    - **Debounce expensive handlers**
+    - **Use web workers** for CPU-intensive work
+    - **Lazy load third-party scripts**
+    - **Minimize JavaScript** bundle size
+
+    ```javascript
+    // Break up long tasks
+    async function processLargeArray(items) {
+      const CHUNK_SIZE = 100;
+      for (let i = 0; i < items.length; i += CHUNK_SIZE) {
+        const chunk = items.slice(i, i + CHUNK_SIZE);
+        chunk.forEach(item => processItem(item));
+        
+        // Yield to main thread
+        await new Promise(r => setTimeout(r, 0));
+      }
+    }
+    ```
+  </Step>
+
+  <Step title="Optimize CLS">
+    Prevent layout shifts:
+
+    <Checklist>
+      - [ ] All images have `width` and `height` attributes
+      - [ ] Videos and embeds have reserved space
+      - [ ] Ads have `min-height` containers
+      - [ ] Fonts use `font-display: optional` or size-adjusted fallbacks
+      - [ ] Dynamic content inserted below viewport or with transforms
+      - [ ] Animations only use `transform` and `opacity`
+    </Checklist>
+  </Step>
+
+  <Step title="Verify in Production">
+    Monitor real user metrics:
+
+    - Check Google Search Console → Core Web Vitals
+    - Review field data in CrUX
+    - Monitor your analytics for web-vitals events
+    - Test on real devices and network conditions
+  </Step>
+</Steps>
+
+## Pre-Deployment Checklist
+
+Essential checks before every production deploy.
+
+### Critical Checks
+
+<Checklist>
+  - [ ] **Core Web Vitals passing** (LCP < 2.5s, INP < 200ms, CLS < 0.1)
+  - [ ] **No accessibility errors** (run axe or Lighthouse a11y audit)
+  - [ ] **No console errors** in production build
+  - [ ] **HTTPS working** with valid certificate
+  - [ ] **Meta tags present** (title, description, og:image)
+  - [ ] **No vulnerable dependencies** (`npm audit` clean)
+  - [ ] **Robots.txt allows crawling** of important pages
+  - [ ] **No noindex on production pages**
+  - [ ] **Sitemap up to date** and submitted
+  - [ ] **Source maps hidden** in production (or removed)
+</Checklist>
+
+### High Priority Checks
+
+<Checklist>
+  - [ ] Images optimized (WebP/AVIF with fallbacks)
+  - [ ] Critical CSS inlined
+  - [ ] JavaScript minified and compressed
+  - [ ] Cache headers configured correctly
+  - [ ] Security headers present (CSP, HSTS, etc.)
+  - [ ] Forms have labels and error handling
+  - [ ] Focus indicators visible
+  - [ ] Color contrast meets WCAG AA (4.5:1)
+  - [ ] Mobile responsive (viewport meta tag)
+  - [ ] Tap targets ≥ 48px on mobile
+</Checklist>
+
+### Medium Priority
+
+<Checklist>
+  - [ ] Structured data implemented (JSON-LD)
+  - [ ] Open Graph tags for social sharing
+  - [ ] Canonical URLs set
+  - [ ] Internal linking optimized
+  - [ ] Alt text on all images
+  - [ ] Heading hierarchy logical (single H1)
+  - [ ] Skip links for keyboard users
+  - [ ] ARIA used correctly (prefer native elements)
+</Checklist>
+
+## Ongoing Monitoring Strategy
+
+Maintain web quality over time with regular reviews.
+
+### Daily Monitoring
+
+- **Automated alerts** for:
+  - Build failures
+  - Security vulnerabilities
+  - Production errors (via error tracking)
+  - Downtime (via uptime monitoring)
+
+### Weekly Review
+
+<Checklist>
+  - [ ] Check **Google Search Console** for new issues
+  - [ ] Review **Core Web Vitals trends** (declining?)
+  - [ ] Run `npm audit` and **update dependencies**
+  - [ ] Check **error logs** for patterns
+  - [ ] Test key user flows with **screen reader**
+</Checklist>
+
+### Monthly Deep Dive
+
+<Checklist>
+  - [ ] **Full Lighthouse audit** on key pages
+  - [ ] **Performance profiling** with Chrome DevTools
+  - [ ] **Accessibility audit** with real users if possible
+  - [ ] **SEO keyword review** and content optimization
+  - [ ] Review **analytics** for drop-offs or issues
+  - [ ] Test on **real devices** (various networks/browsers)
+  - [ ] Update **performance budget** targets
+</Checklist>
+
+### Quarterly Planning
+
+- **Tech debt review**: Address accumulated low-priority issues
+- **Framework updates**: Upgrade to latest stable versions
+- **Competitive analysis**: Compare to similar sites
+- **User testing**: Identify real-world usability issues
+- **Strategy adjustment**: Based on data and business goals
+
+## Quick Reference Commands
+
+### Audit Commands
+
+```bash
+# Full Lighthouse audit
+npx lighthouse https://example.com --output html --output-path report.html
+
+# Performance only
+npx lighthouse https://example.com --only-categories=performance
+
+# Accessibility only  
+npx lighthouse https://example.com --only-categories=accessibility
+
+# Mobile emulation
+npx lighthouse https://example.com --preset=mobile
+
+# Check for vulnerabilities
+npm audit
+npm audit fix
+
+# Accessibility testing
+npx @axe-core/cli https://example.com
+```
+
+### Build Optimization
+
+```bash
+# Analyze bundle size (Next.js)
+ANALYZE=true npm run build
+
+# Check bundle size (general)
+npx source-map-explorer build/static/js/*.js
+
+# Optimize images
+npx @squoosh/cli --webp --mozjpeg '{}' --output-dir optimized/ *.jpg
+```
+
+### Testing
+
+```bash
+# Test with different network conditions
+npx lighthouse https://example.com --throttling.rttMs=150 --throttling.downloadThroughputKbps=1600
+
+# Desktop testing
+npx lighthouse https://example.com --preset=desktop
+
+# CI integration
+npx lighthouse https://example.com --output=json | jq '.categories[].score'
+```
+
+## Related Skills
+
+<CardGroup cols={3}>
+  <Card title="Web Quality Audit" href="/skills/web-quality-audit">
+    Comprehensive audit process
+  </Card>
+  <Card title="Performance" href="/skills/performance">
+    Speed optimization guide
+  </Card>
+  <Card title="Core Web Vitals" href="/skills/core-web-vitals">
+    LCP, INP, CLS optimization
+  </Card>
+</CardGroup>

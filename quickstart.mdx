@@ -1,80 +1,752 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick Start Guide
+description: Run your first web quality audit in under 5 minutes. Learn how to invoke skills, interpret results, and apply fixes.
 ---
 
-## Get started in three steps
+# Quick Start Guide
 
-Get your documentation site running locally and make your first customization.
-
-### Step 1: Set up your local environment
-
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+Get started with Web Quality Skills in under 5 minutes. This guide walks you through running your first audit and implementing fixes.
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+**Prerequisites:** Make sure you have [installed Web Quality Skills](/get-started/installation) for your AI coding agent before continuing.
 </Note>
+
+## Your First Audit
+
+Let's audit a simple web page and fix the issues found.
+
+<Steps>
+  <Step title="Create a sample page">
+    Create a basic HTML file to audit:
+    
+    ```html sample.html
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>My Landing Page</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="analytics.js"></script>
+      </head>
+      <body>
+        <header>
+          <img src="logo.png">
+          <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+          </nav>
+        </header>
+        
+        <main>
+          <div style="height: 500px">
+            <img src="hero-image.jpg">
+            <h1>Welcome to Our Site</h1>
+          </div>
+          
+          <div>
+            <input type="email" placeholder="Enter email">
+            <button>Subscribe</button>
+          </div>
+        </main>
+      </body>
+    </html>
+    ```
+    
+    This page has several common web quality issues we'll discover.
+  </Step>
+  
+  <Step title="Run the audit">
+    Ask your AI agent to audit the page:
+    
+    ```
+    Audit sample.html for web quality issues
+    ```
+    
+    The **web-quality-audit** skill will automatically activate and analyze the page across all categories: Performance, Accessibility, SEO, and Best Practices.
+  </Step>
+  
+  <Step title="Review the findings">
+    The agent will return structured findings like this:
+    
+    <CodeGroup>
+    ```markdown Critical Issues
+    ## Audit Results
+    
+    ### Critical issues (3 found)
+    
+    1. **[Accessibility] Missing alt text on images.** File: `sample.html:9, 17`
+       - **Impact:** Screen readers cannot describe images to blind users
+       - **Fix:** Add descriptive `alt` attributes to all images
+       ```html
+       <img src="logo.png" alt="Company logo">
+       <img src="hero-image.jpg" alt="Team collaborating on project">
+       ```
+    
+    2. **[Accessibility] Form input missing label.** File: `sample.html:22`
+       - **Impact:** Screen readers cannot identify input purpose
+       - **Fix:** Add explicit label element
+       ```html
+       <label for="email">Email address</label>
+       <input type="email" id="email" name="email">
+       ```
+    
+     3. **[Performance] Render-blocking script in `<head>`.** File: `sample.html:6`
+       - **Impact:** Delays LCP by blocking HTML parsing
+       - **Fix:** Defer non-critical scripts
+       ```html
+       <script defer src="analytics.js"></script>
+       ```
+    ```
+    
+    ```markdown High Priority
+    ### High priority (4 found)
+    
+    1. **[Performance] Images missing dimensions.** File: `sample.html:9, 17`
+       - **Impact:** Causes layout shift (CLS), poor user experience
+       - **Fix:** Add explicit width and height
+       ```html
+       <img src="logo.png" alt="Company logo" width="200" height="50">
+       <img src="hero-image.jpg" alt="Hero" width="1200" height="600">
+       ```
+    
+    2. **[Accessibility] Missing page language.** File: `sample.html:2`
+       - **Impact:** Screen readers may use wrong language
+       - **Fix:** Add lang attribute
+       ```html
+       <html lang="en">
+       ```
+    
+    3. **[SEO] Missing meta description.** File: `sample.html:3`
+       - **Impact:** Poor search result appearance
+       - **Fix:** Add meta description
+       ```html
+       <meta name="description" content="Brief description of page">
+       ```
+    
+    4. **[Performance] No image optimization.** File: `sample.html:17`
+       - **Impact:** Slow LCP, large page weight
+       - **Fix:** Use modern formats with fallbacks
+       ```html
+       <picture>
+         <source type="image/avif" srcset="hero-image.avif">
+         <source type="image/webp" srcset="hero-image.webp">
+         <img src="hero-image.jpg" alt="Hero" width="1200" height="600">
+       </picture>
+       ```
+    ```
+    
+    ```markdown Summary
+    ### Summary
+    
+    - **Performance:** 4 issues (1 critical, 3 high)
+    - **Accessibility:** 4 issues (2 critical, 2 high)
+    - **SEO:** 2 issues (2 high)
+    - **Best Practices:** 1 issue
+    
+    ### Recommended priority
+    
+    1. **Fix accessibility issues first** — Blocking for many users
+    2. **Optimize render-blocking resources** — Biggest performance impact
+    3. **Add image dimensions** — Prevents layout shifts
+    4. **Optimize images** — Improves LCP and page weight
+    5. **Add SEO meta tags** — Improves discoverability
+    ```
+    </CodeGroup>
+  </Step>
+  
+  <Step title="Apply the fixes">
+    Here's the optimized version incorporating all recommendations:
+    
+    ```html sample.html (optimized)
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Landing Page - Welcome</title>
+        <meta name="description" content="Join thousands of users improving their web quality with our tools and resources.">
+        
+        <!-- Preload critical assets -->
+        <link rel="preload" href="hero-image.webp" as="image" fetchpriority="high">
+        
+        <link rel="stylesheet" href="styles.css">
+        
+        <!-- Defer non-critical scripts -->
+        <script defer src="analytics.js"></script>
+      </head>
+      <body>
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+        
+        <header>
+          <img src="logo.png" alt="Company logo" width="200" height="50">
+          <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+          </nav>
+        </header>
+        
+        <main id="main-content" tabindex="-1">
+          <section aria-label="Hero section">
+            <picture>
+              <source type="image/avif" srcset="hero-image.avif">
+              <source type="image/webp" srcset="hero-image.webp">
+              <img 
+                src="hero-image.jpg" 
+                alt="Team collaborating on project" 
+                width="1200" 
+                height="600"
+                fetchpriority="high"
+                loading="eager">
+            </picture>
+            <h1>Welcome to Our Site</h1>
+          </section>
+          
+          <section aria-label="Newsletter signup">
+            <form>
+              <label for="email">Email address</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="name@example.com"
+                autocomplete="email"
+                required
+                aria-describedby="email-description">
+              <p id="email-description" class="visually-hidden">
+                Enter your email to receive updates
+              </p>
+              <button type="submit">Subscribe</button>
+            </form>
+          </section>
+        </main>
+      </body>
+    </html>
+    ```
+    
+    <Check>
+    All critical and high-priority issues are now fixed!
+    </Check>
+  </Step>
+  
+  <Step title="Verify improvements">
+    Run the audit again to confirm fixes:
+    
+    ```
+    Audit the updated sample.html file
+    ```
+    
+    Expected output:
+    ```markdown
+    ## Audit Results
+    
+    ✅ No critical issues found
+    ✅ No high priority issues found
+    
+    ### Medium priority (1 found)
+    - Consider adding structured data (JSON-LD) for better SEO
+    
+    ### Summary
+    - Performance: Excellent (estimated LCP < 2.5s)
+    - Accessibility: 100% compliant
+    - SEO: Good (95/100)
+    - Best Practices: Good (95/100)
+    ```
+  </Step>
+</Steps>
+
+## Using Specific Skills
+
+You can invoke individual skills for targeted audits:
+
+<Tabs>
+  <Tab title="Performance">
+    ### Performance Optimization
+    
+    Focus on loading speed and runtime efficiency:
+    
+    ```
+    Optimize the performance of my landing page
+    ```
+    
+    **Example output:**
+    
+    ```markdown
+    ## Performance Analysis
+    
+    ### Resource Budget Status
+    - Total page weight: 2.1 MB ❌ (Budget: 1.5 MB)
+    - JavaScript: 450 KB ❌ (Budget: 300 KB)
+    - Images: 1.4 MB ❌ (Budget: 500 KB)
+    - CSS: 80 KB ✅ (Budget: 100 KB)
+    
+    ### Critical Issues
+    
+    1. **Large JavaScript bundle**
+       - **Current:** 450 KB compressed
+       - **Impact:** Slow Time to Interactive (TTI > 5s)
+       - **Fix:** Implement code splitting
+       ```javascript
+       // Route-based splitting
+       const Dashboard = lazy(() => import('./Dashboard'));
+       
+       // Use in component
+       <Suspense fallback={<Loading />}>
+         <Dashboard />
+       </Suspense>
+       ```
+    
+    2. **Unoptimized images**
+       - **Current:** JPEG images totaling 1.4 MB
+       - **Impact:** Slow LCP (> 4s)
+       - **Fix:** Convert to WebP/AVIF and implement responsive images
+       ```bash
+       # Convert images
+       npx @squoosh/cli --webp auto *.jpg
+       npx @squoosh/cli --avif auto *.jpg
+       ```
+    
+    ### Estimated Improvements
+    After fixes:
+    - Page weight: 800 KB (62% reduction)
+    - LCP: 1.8s (from 4.2s)
+    - Lighthouse Performance Score: 92 (from 64)
+    ```
+  </Tab>
+  
+  <Tab title="Core Web Vitals">
+    ### Core Web Vitals Optimization
+    
+    Target the three metrics that affect Google Search ranking:
+    
+    ```
+    Improve the Core Web Vitals for this page
+    ```
+    
+    **Example output:**
+    
+    ```markdown
+    ## Core Web Vitals Analysis
+    
+    | Metric | Current | Target | Status |
+    |--------|---------|--------|--------|
+    | LCP | 3.8s | ≤ 2.5s | ❌ Needs work |
+    | INP | 350ms | ≤ 200ms | ❌ Needs work |
+    | CLS | 0.25 | ≤ 0.1 | ⚠️ Needs improvement |
+    
+    ### LCP (Largest Contentful Paint) - 3.8s
+    
+    **Problem:** Hero image loads slowly and blocks rendering
+    
+    **Solutions:**
+    1. Preload the LCP image:
+       ```html
+       <link rel="preload" href="/hero.webp" as="image" fetchpriority="high">
+       ```
+    
+    2. Optimize server response (TTFB currently 1.2s):
+       - Use a CDN for static assets
+       - Enable edge caching
+       - Implement HTTP/2 or HTTP/3
+    
+    3. Reduce image size:
+       ```html
+       <img 
+         src="hero.webp" 
+         width="1200" 
+         height="600" 
+         fetchpriority="high"
+         loading="eager">
+       ```
+    
+    **Expected improvement:** LCP → 2.1s ✅
+    
+    ### INP (Interaction to Next Paint) - 350ms
+    
+    **Problem:** Heavy JavaScript blocking main thread
+    
+    **Solutions:**
+    1. Break up long tasks:
+       ```javascript
+       // Yield to main thread every 100 items
+       async function processItems(items) {
+         for (let i = 0; i < items.length; i += 100) {
+           const chunk = items.slice(i, i + 100);
+           await processChunk(chunk);
+           await new Promise(r => setTimeout(r, 0));
+         }
+       }
+       ```
+    
+    2. Defer non-critical work:
+       ```javascript
+       button.addEventListener('click', () => {
+         // Immediate feedback
+         button.classList.add('loading');
+         
+         // Defer analytics
+         requestIdleCallback(() => trackClick());
+       });
+       ```
+    
+    **Expected improvement:** INP → 180ms ✅
+    
+    ### CLS (Cumulative Layout Shift) - 0.25
+    
+    **Problem:** Images and ads shifting content
+    
+    **Solutions:**
+    1. Set image dimensions:
+       ```html
+       <img src="product.jpg" width="400" height="300" alt="Product">
+       ```
+    
+    2. Reserve space for ads:
+       ```html
+       <div style="min-height: 250px;">
+         <!-- Ad slot -->
+       </div>
+       ```
+    
+    **Expected improvement:** CLS → 0.08 ✅
+    ```
+  </Tab>
+  
+  <Tab title="Accessibility">
+    ### Accessibility Audit
+    
+    Ensure your site is usable by everyone:
+    
+    ```
+    Review the accessibility of this page following WCAG guidelines
+    ```
+    
+    **Example output:**
+    
+    ```markdown
+    ## Accessibility Audit (WCAG 2.1)
+    
+    ### Critical Issues (3)
+    
+    1. **Missing form labels** (WCAG 3.3.2, Level A)
+       - Location: `checkout.html:45, 48, 52`
+       - Impact: Screen readers cannot identify form fields
+       - Users affected: Blind users, screen reader users
+       - Fix:
+       ```html
+       <label for="card-number">Card number</label>
+       <input type="text" id="card-number" name="card-number" required>
+       ```
+    
+    2. **Insufficient color contrast** (WCAG 1.4.3, Level AA)
+       - Location: `styles.css:23` (.btn-secondary)
+       - Current contrast: 2.8:1
+       - Required: 4.5:1 for normal text
+       - Fix:
+       ```css
+       .btn-secondary {
+         color: #333; /* Changed from #999 */
+         background: #fff;
+       }
+       ```
+    
+    3. **Keyboard trap in modal** (WCAG 2.1.2, Level A)
+       - Location: `modal.js:15`
+       - Impact: Keyboard users cannot exit modal
+       - Fix:
+       ```javascript
+       modal.addEventListener('keydown', (e) => {
+         if (e.key === 'Escape') {
+           closeModal();
+         }
+         // Implement focus trap
+         if (e.key === 'Tab') {
+           handleTabKey(e);
+         }
+       });
+       ```
+    
+    ### Testing Recommendations
+    
+    - [ ] Test with keyboard only (no mouse)
+    - [ ] Test with VoiceOver (Mac) or NVDA (Windows)
+    - [ ] Test at 200% zoom
+    - [ ] Run axe DevTools
+    
+    ### WCAG Conformance Level
+    - **Current:** Failing Level A (critical issues present)
+    - **After fixes:** Level AA compliant ✅
+    ```
+  </Tab>
+  
+  <Tab title="SEO">
+    ### SEO Optimization
+    
+    Improve search visibility and ranking:
+    
+    ```
+    Optimize this page for SEO and search rankings
+    ```
+    
+    **Example output:**
+    
+    ```markdown
+    ## SEO Audit
+    
+    ### Current Status
+    - **Crawlability:** ⚠️ Issues found
+    - **On-Page SEO:** ❌ Critical issues
+    - **Technical SEO:** ✅ Good
+    - **Structured Data:** ❌ Missing
+    
+    ### Critical Issues
+    
+    1. **Missing meta description**
+       - Impact: Poor click-through rate from search results
+       - Fix:
+       ```html
+       <meta name="description" content="Discover the best web development tools and resources. Trusted by 10,000+ developers.">
+       ```
+    
+    2. **Non-descriptive title tag**
+       - Current: "Home - My Site"
+       - Impact: Poor search ranking, low relevance
+       - Fix:
+       ```html
+       <title>Web Development Tools & Resources | My Site</title>
+       ```
+    
+    3. **Poor heading hierarchy**
+       - Found: No `<h1>`, multiple `<h3>` tags
+       - Impact: Search engines cannot understand content structure
+       - Fix:
+       ```html
+       <h1>Web Development Tools</h1>
+       <section>
+         <h2>Frontend Tools</h2>
+         <h3>React Frameworks</h3>
+       </section>
+       ```
+    
+    ### Structured Data Recommendations
+    
+    Add JSON-LD for rich snippets:
+    
+    ```html
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "My Site",
+      "url": "https://example.com",
+      "description": "Web development tools and resources"
+    }
+    </script>
+    ```
+    
+    ### Mobile-Friendliness
+    - ✅ Responsive design
+    - ✅ Tap targets ≥ 48px
+    - ❌ Small font sizes (< 16px)
+    
+    Fix:
+    ```css
+    body {
+      font-size: 16px; /* Minimum for mobile */
+    }
+    ```
+    
+    ### Expected Improvements
+    After fixes:
+    - Lighthouse SEO Score: 95 (from 72)
+    - Eligible for rich snippets
+    - Better search result appearance
+    ```
+  </Tab>
+</Tabs>
+
+## Understanding Audit Output
+
+Skills provide structured, actionable output:
+
+<AccordionGroup>
+  <Accordion title="Severity Levels" icon="layer-group">
+    Issues are categorized by impact:
+    
+    | Level | Description | Action |
+    |-------|-------------|--------|
+    | **Critical** | Security vulnerabilities, complete failures | Fix immediately |
+    | **High** | Core Web Vitals failures, major a11y barriers | Fix before launch |
+    | **Medium** | Performance opportunities, SEO improvements | Fix within sprint |
+    | **Low** | Minor optimizations, code quality | Fix when convenient |
+  </Accordion>
+  
+  <Accordion title="File References" icon="file-code">
+    Each issue includes specific file locations:
+    
+    ```
+    File: sample.html:22
+           ^^^^^^^^^^^  ^^
+           filename     line number
+    ```
+    
+    Use these references to jump directly to the problem in your code.
+  </Accordion>
+  
+  <Accordion title="Impact Explanations" icon="circle-info">
+    Every issue explains **why** it matters:
+    
+    - Performance impact (LCP, INP, CLS)
+    - User experience consequences
+    - Accessibility barriers
+    - SEO implications
+    - Search ranking effects
+  </Accordion>
+  
+  <Accordion title="Concrete Fixes" icon="wrench">
+    Skills provide **copy-paste ready code** examples:
+    
+    - Before/after comparisons
+    - Framework-specific patterns
+    - Command-line tools to use
+    - Configuration examples
+  </Accordion>
+</AccordionGroup>
+
+## Measuring Improvements
+
+After applying fixes, measure the real-world impact:
+
+### Using Lighthouse
+
+```bash
+npx lighthouse https://your-site.com --output html --output-path report.html
+```
+
+Lighthouse provides scores for:
+- Performance (0-100)
+- Accessibility (0-100)
+- Best Practices (0-100)
+- SEO (0-100)
+
+### Using web-vitals Library
+
+Track Core Web Vitals in production:
+
+```javascript
+import {onLCP, onINP, onCLS} from 'web-vitals';
+
+function sendToAnalytics({name, value, rating}) {
+  console.log(`${name}:`, value, rating);
+  // Send to your analytics platform
+}
+
+onLCP(sendToAnalytics);  // Largest Contentful Paint
+onINP(sendToAnalytics);  // Interaction to Next Paint
+onCLS(sendToAnalytics);  // Cumulative Layout Shift
+```
+
+### Using Chrome DevTools
+
+<Steps>
+  <Step title="Open DevTools">
+    Press F12 or right-click → Inspect
+  </Step>
+  
+  <Step title="Run Lighthouse">
+    Go to Lighthouse tab → Click "Analyze page load"
+  </Step>
+  
+  <Step title="Check Performance panel">
+    Performance tab → Record → Stop to see detailed metrics
+  </Step>
+</Steps>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Skills Deep Dive" icon="book" href="/skills/overview">
+    Learn about each skill in detail
+  </Card>
+  
+  <Card title="Core Web Vitals Guide" icon="bolt" href="/skills/core-web-vitals">
+    Master LCP, INP, and CLS optimization
+  </Card>
+  
+  <Card title="Performance Patterns" icon="gauge-high" href="/skills/performance">
+    Advanced performance optimization techniques
+  </Card>
+  
+  <Card title="Accessibility Guide" icon="universal-access" href="/skills/accessibility">
+    WCAG 2.1 compliance checklist
+  </Card>
+</CardGroup>
+
+## Common Questions
+
+<AccordionGroup>
+  <Accordion title="How often should I run audits?" icon="clock">
+    **Development:** Before every commit with significant changes
+    
+    **Staging:** Before every deployment
+    
+    **Production:** 
+    - Weekly automated checks
+    - After major releases
+    - When adding new features
+    
+    Set up automated audits in CI/CD:
+    ```yaml
+    # .github/workflows/audit.yml
+    - name: Run Lighthouse CI
+      run: |
+        npm install -g @lhci/cli
+        lhci autorun
+    ```
+  </Accordion>
+  
+  <Accordion title="Can I customize the thresholds?" icon="sliders">
+    Yes! Edit the `SKILL.md` files to adjust performance budgets, score targets, or severity levels:
+    
+    ```yaml
+    # In ~/.claude/skills/performance/SKILL.md
+    metadata:
+      custom_thresholds:
+        lcp_target: 2000  # 2s instead of 2.5s
+        page_weight: 1000000  # 1 MB instead of 1.5 MB
+    ```
+  </Accordion>
+  
+  <Accordion title="Do skills work with my framework?" icon="layer-group">
+    Yes! Web Quality Skills are framework-agnostic and provide patterns for:
+    
+    - React / Next.js
+    - Vue / Nuxt
+    - Svelte / SvelteKit
+    - Angular
+    - Astro
+    - Plain HTML/CSS/JS
+    
+    Skills automatically suggest framework-specific optimizations when detected.
+  </Accordion>
+  
+  <Accordion title="Can I run multiple skills at once?" icon="layer-group">
+    Yes! You can request multiple audits:
+    
+    ```
+    Check both performance and accessibility issues
+    ```
+    
+    Or run the comprehensive audit:
+    
+    ```
+    Run a full web quality audit covering all categories
+    ```
+    
+    The web-quality-audit skill orchestrates all other skills.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+**Pro tip:** Create a checklist in your team's pull request template that requires passing Web Quality audits before merging.
+</Tip>
